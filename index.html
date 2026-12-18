@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Biblioteca digital interactiva para explorar y organizar libros.">
+
+    <title>Inchiostro - Biblioteca digital</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Cabecera y navegación -->
+    <header>
+        <h1>Inchiostro</h1>
+
+        <nav aria-label="Navegación principal">
+            <a href="#inicio">Inicio</a>
+            <a href="#coleccion">Libros</a>
+            <a href="#anadir">Añadir libro</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Presentación -->
+        <section id="inicio">
+            <h2>Tu biblioteca digital</h2>
+            <p>Explora, descubre y organiza tus libros favoritos.</p>
+            <a href="#coleccion">Explorar libros</a>
+        </section>
+
+        <!-- Colección y filtros -->
+        <section id="coleccion">
+
+            <div class="filtros">
+
+                <div class="campo">
+                    <label for="buscar-libro">Buscar libros</label>
+                    <input
+                        type="search"
+                        id="buscar-libro"
+                        placeholder="Buscar un libro..."
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="filtro-genero">Filtrar por género</label>
+                    <select id="filtro-genero">
+                        <option value="todos">Todos los géneros</option>
+                        <option value="terror">Terror</option>
+                        <option value="romance">Romance</option>
+                        <option value="ciencia-ficcion">Ciencia ficción</option>
+                        <option value="fabula">Fábula</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <p id="estado-busqueda" role="status" aria-live="polite">
+                Mostrando la colección de libros.
+            </p>
+
+            <h2>Colección de libros</h2>
+
+            <div id="lista-libros" class="lista-libros">
+
+                <!-- Drácula -->
+                <article class="tarjeta-libro" data-genero="terror">
+                    <div class="portada portada-terror" aria-hidden="true">
+                        DRÁCULA
+                    </div>
+
+                    <div class="datos-libro">
+                        <h3>Drácula</h3>
+                        <p>Bram Stoker</p>
+                        <p>Terror</p>
+                    </div>
+                </article>
+
+                <!-- 1984 -->
+                <article class="tarjeta-libro" data-genero="ciencia-ficcion">
+                    <div class="portada portada-ciencia" aria-hidden="true">
+                        1984
+                    </div>
+
+                    <div class="datos-libro">
+                        <h3>1984</h3>
+                        <p>George Orwell</p>
+                        <p>Ciencia ficción</p>
+                    </div>
+                </article>
+
+                <!-- Orgullo y prejuicio -->
+                <article class="tarjeta-libro" data-genero="romance">
+                    <div class="portada portada-romance" aria-hidden="true">
+                        ORGULLO Y PREJUICIO
+                    </div>
+
+                    <div class="datos-libro">
+                        <h3>Orgullo y prejuicio</h3>
+                        <p>Jane Austen</p>
+                        <p>Romance</p>
+                    </div>
+                </article>
+
+                <!-- El principito -->
+                <article class="tarjeta-libro" data-genero="fabula">
+                    <div class="portada portada-fabula" aria-hidden="true">
+                        EL PRINCIPITO
+                    </div>
+
+                    <div class="datos-libro">
+                        <h3>El principito</h3>
+                        <p>Antoine de Saint-Exupéry</p>
+                        <p>Fábula</p>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Formulario para añadir libros -->
+        <section id="anadir">
+            <h2>Añadir libro</h2>
+
+            <form id="formulario-libro">
+
+                <div class="campo">
+                    <label for="titulo-libro">Título del libro</label>
+                    <input
+                        type="text"
+                        id="titulo-libro"
+                        name="titulo"
+                        placeholder="Título del libro"
+                        minlength="2"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="autor-libro">Autor</label>
+                    <input
+                        type="text"
+                        id="autor-libro"
+                        name="autor"
+                        placeholder="Autor"
+                        minlength="2"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="genero-libro">Género</label>
+                    <select id="genero-libro" name="genero" required>
+                        <option value="">Selecciona un género</option>
+                        <option value="terror">Terror</option>
+                        <option value="romance">Romance</option>
+                        <option value="ciencia-ficcion">Ciencia ficción</option>
+                        <option value="fabula">Fábula</option>
+                    </select>
+                </div>
+
+                <button type="submit">Añadir a la colección</button>
+
+            </form>
+
+            <p id="mensaje-formulario" role="status" aria-live="polite"></p>
+
+        </section>
+
+        <!-- Tabla de información -->
+        <section id="informacion">
+            <h2>Información de libros</h2>
+
+            <div class="tabla-contenedor">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Título</th>
+                            <th scope="col">Autor</th>
+                            <th scope="col">Género</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="cuerpo-tabla">
+
+                        <tr>
+                            <td>Drácula</td>
+                            <td>Bram Stoker</td>
+                            <td>Terror</td>
+                        </tr>
+
+                        <tr>
+                            <td>1984</td>
+                            <td>George Orwell</td>
+                            <td>Ciencia ficción</td>
+                        </tr>
+
+                        <tr>
+                            <td>Orgullo y prejuicio</td>
+                            <td>Jane Austen</td>
+                            <td>Romance</td>
+                        </tr>
+
+                        <tr>
+                            <td>El principito</td>
+                            <td>Antoine de Saint-Exupéry</td>
+                            <td>Fábula</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>Inchiostro - Biblioteca digital</p>
+    </footer>
+
+</body>
+</html>
