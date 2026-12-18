@@ -215,6 +215,37 @@
         </div>
         <!-- Fin de la distribución principal -->
 
+<!-- Explorador de libros mediante API externa -->
+<section id="explorar">
+    <h2 id="titulo-explorar">Explorar libros</h2>
+
+    <p id="descripcion-explorar">
+        Descubre nuevas lecturas con Open Library.
+    </p>
+
+    <form id="formulario-api">
+        <label for="busqueda-api" id="etiqueta-api">
+            Título o autor
+        </label>
+
+        <input
+            type="search"
+            id="busqueda-api"
+            placeholder="Busca un libro o autor"
+            minlength="2"
+            required
+        >
+
+        <button type="submit" id="boton-api">
+            Buscar
+        </button>
+    </form>
+
+    <p id="mensaje-api" role="status" aria-live="polite"></p>
+
+    <div id="resultados-api"></div>
+</section>
+
         <!-- Tabla de información -->
         <section id="informacion">
             <h2>Información de libros</h2>

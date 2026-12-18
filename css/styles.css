@@ -497,6 +497,20 @@ footer {
     }
 }
 
+/* Ajuste de campos desplegables */
+
+select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (min-width: 1024px) {
+    #resultados-api {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
 
 /* ========================================
    MODO CLARO Y OSCURO
@@ -686,5 +700,93 @@ td {
     background-color: rgba(124, 51, 72, 0.18);
     border: 1px solid var(--borde-acento);
     color: var(--crema);
+}
+
+/* ========================================
+   EXPLORADOR DE LIBROS - API
+   ======================================== */
+
+#explorar {
+    margin: 2rem 0;
+}
+
+#explorar h2,
+#explorar p {
+    margin-bottom: 1rem;
+}
+
+#formulario-api {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#formulario-api input,
+#formulario-api button {
+    min-height: 3rem;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font: inherit;
+}
+
+#formulario-api input {
+    background-color: var(--superficie);
+    color: var(--crema);
+    border: 1px solid var(--dorado);
+    width: 100%;
+}
+
+#formulario-api button {
+    background-color: var(--burdeos);
+    color: #F2EBDD;
+    border: none;
+    cursor: pointer;
+}
+
+#formulario-api button:hover {
+    background-color: #944158;
+}
+
+#formulario-api button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#mensaje-api {
+    margin-top: 1rem;
+}
+
+#resultados-api {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 15rem), 1fr)
+    );
+    gap: 1rem;
+}
+
+.libro-api {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: var(--superficie);
+    border-radius: 0.5rem;
+}
+
+.libro-api img {
+    width: 5rem;
+    height: 7.5rem;
+    object-fit: cover;
+    border-radius: 0.25rem;
+}
+
+.libro-api h3 {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.libro-api p {
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
 }
 
