@@ -117,9 +117,9 @@ Ejemplo de prueba: se introduce **Frankenstein**, de **Mary Shelley**, y la pág
 
 ### Consulta de Open Library
 
-En una prueba se buscó *Carmilla*: el servicio devolvió seis resultados con portadas y datos bibliográficos. **Esta captura corresponde al diseño anterior a los últimos ajustes estéticos**, pero muestra el funcionamiento real de la consulta externa.
+En una prueba se buscó *Carmilla*: el servicio devolvió seis resultados con portadas y datos bibliográficos. Esta captura muestra el funcionamiento real de la consulta externa.
 
-<img src="assets/capturas/08-api-openlibrary-prueba-previa.webp" alt="Prueba real de búsqueda Carmilla mediante Open Library con seis resultados" width="420">
+<img src="assets/capturas/08-api-openlibrary-prueba-previa.png" alt="Prueba real de búsqueda Carmilla mediante Open Library con seis resultados" width="420">
 
 ## 5. Tecnologías y organización del proyecto
 
