@@ -10,11 +10,11 @@ Proyecto desarrollado para el **Endterm M04/0373 — Lenguajes de Marcas y Siste
 
 | Recurso | Enlace |
 | --- | --- |
-| **Repositorio público de GitHub** | **PENDIENTE:** añadir URL del repositorio tras publicarlo. |
-| **Web publicada en Vercel** | **PENDIENTE:** añadir URL de la aplicación tras desplegarla. |
+| **Repositorio público de GitHub** | [https://github.com/I-Egoos/inchiostro](https://github.com/I-Egoos/inchiostro) |
+| **Web publicada en Vercel** | [https://inchiostro-red.vercel.app/](https://inchiostro-red.vercel.app/) |
 | API de consulta | [Open Library — Search API](https://openlibrary.org/search.json) |
 
-**Importante:** los dos primeros enlaces deben completarse y comprobarse antes de entregar el Endterm. No deben quedar como «pendiente» en la versión final.
+**Enlaces comprobados:** el repositorio público y la web desplegada están accesibles.
 
 ## 1. Planificación y arquitectura — DIB01
 
@@ -30,8 +30,8 @@ Proyecto desarrollado para el **Endterm M04/0373 — Lenguajes de Marcas y Siste
 | **API externa: nombre y URL** | Open Library Search API — `https://openlibrary.org/search.json`. Se consulta mediante `fetch()` con los parámetros `q`, `limit` y `fields`. |
 | **Tipografía principal** | **Lora** (regular, medium y semibold), utilizada en la marca y en los encabezados, con tamaños adaptados a cada pantalla. |
 | **Tipografía secundaria** | **Inter** (regular, medium y semibold), utilizada en navegación, textos, formularios, botones y tablas. |
-| **Repositorio GitHub** | **PENDIENTE:** insertar enlace público. |
-| **Despliegue Vercel** | **PENDIENTE:** insertar enlace público. |
+| **Repositorio GitHub** | [https://github.com/I-Egoos/inchiostro](https://github.com/I-Egoos/inchiostro) |
+| **Despliegue Vercel** | [https://inchiostro-red.vercel.app/](https://inchiostro-red.vercel.app/) |
 
 Esta tabla corresponde a **DIB01** y también debe incorporarse, junto a los enlaces definitivos, en el espacio habilitado del documento del Endterm.
 
@@ -45,7 +45,7 @@ El diseño se ha planteado para dos contextos de uso. La versión móvil coloca 
 
 ### DIB03 — Boceto de escritorio
 
-![Boceto de Inchiostro para escritorio, con colección de libros y formulario distribuidos en columnas](assets/DIB03-boceto-desktop.png)
+![Boceto de Inchiostro para escritorio, con colección de libros y formulario distribuidos en columnas](assets/DIB03_boceto_desktop.png)
 
 ## 3. Funcionalidades implementadas
 
@@ -188,17 +188,7 @@ La aplicación incorpora etiquetas `label` vinculadas por `for`/`id`, descripcio
 
 ## 7. Control de versiones y despliegue
 
-El proyecto se desarrolla localmente con **Git**. Cada fase importante se registra con commits descriptivos (estructura, HTML, estilos, lógica, integración de la API, etc.). El historial deberá subirse al repositorio público de GitHub, manteniendo los **6 a 8 commits progresivos** solicitados por el Endterm.
-
-**Antes de entregar:**
-
-- [ ] Confirmar que el repositorio de GitHub es público y contiene el historial de commits.
-- [ ] Conectar el repositorio con Vercel y comprobar que la web está operativa en una URL pública.
-- [ ] Sustituir los dos enlaces «PENDIENTE» de este README y de DIB01 por las direcciones reales.
-- [ ] Comprobar la API, el formulario, el menú, ambos temas y ambos idiomas en la versión desplegada.
-- [ ] Comprobar que los bocetos y las capturas se ven correctamente en GitHub.
-
-La publicación en Vercel deberá mantenerse vinculada a GitHub para que los cambios posteriores del repositorio puedan desplegarse automáticamente.
+El proyecto se desarrolla localmente con **Git**. Cada fase importante se registra con commits descriptivos (estructura, HTML, estilos, lógica, integración de la API, etc.). El historial está publicado en el repositorio público de GitHub y conserva los commits progresivos del desarrollo solicitados por el Endterm.
 
 ## 8. Declaración transparente de uso de Inteligencia Artificial
 
