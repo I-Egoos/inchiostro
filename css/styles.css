@@ -446,3 +446,245 @@ footer {
         margin-top: 36px;
     }
 }
+
+
+/* Menú móvil desplegable */
+
+.menu-toggle {
+    display: none;
+}
+
+@media (max-width: 899px) {
+
+    header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    header h1 {
+        margin-bottom: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        background: transparent;
+        border: none;
+        color: var(--dorado);
+        font-size: 28px;
+        cursor: pointer;
+        padding: 8px;
+        min-width: 48px;
+        min-height: 48px;
+    }
+
+    header nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        padding-top: 12px;
+    }
+
+    header nav.abierto {
+        display: flex;
+    }
+
+    header nav a {
+        padding: 12px;
+        border-top: 1px solid var(--dorado);
+    }
+}
+
+
+/* ========================================
+   MODO CLARO Y OSCURO
+======================================== */
+
+/* El tema oscuro utiliza las variables
+   originales definidas en :root */
+
+body.tema-claro {
+    --fondo: #F7F0E8;
+    --superficie: #E8DADD;
+    --crema: #2D2430;
+    --dorado: #735026;
+    --borde-acento: #986216;
+    --vidrio: rgba(255, 255, 255, 0.75);
+}
+
+/* Botón de cambio de tema */
+.tema-toggle {
+    min-height: 48px;
+    padding: 8px 12px;
+    background: transparent;
+    color: var(--crema);
+    border: 1px solid var(--dorado);
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Adaptación al menú móvil */
+@media (max-width: 899px) {
+    .tema-toggle {
+        width: 100%;
+        text-align: left;
+        margin-top: 12px;
+    }
+}
+
+/* Contraste de botones en modo claro */
+body.tema-claro #inicio a,
+body.tema-claro #formulario-libro button {
+    color: #FFFFFF;
+}
+
+/* Contraste de las portadas en ambos temas */
+.portada {
+    color: #FFFFFF;
+}
+
+.portada-romance {
+    color: #261B22;
+}
+
+/* Selector de idioma */
+
+.idioma-toggle {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 8px 12px;
+    background: transparent;
+    color: var(--crema);
+    border: 1px solid var(--dorado);
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.idioma-toggle:hover,
+.tema-toggle:hover {
+    background-color: var(--burdeos);
+    color: #FFFFFF;
+}
+
+@media (max-width: 899px) {
+    .idioma-toggle {
+        width: 100%;
+        text-align: left;
+        margin-top: 8px;
+    }
+}
+
+
+/* Mejoras de la tabla de información */
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    min-width: 540px;
+}
+
+th,
+td {
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+tbody tr + tr td {
+    border-top: 1px solid rgba(242, 235, 221, 0.12);
+}
+
+tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: rgba(197, 165, 114, 0.08);
+}
+
+/* Ocultar resultados que no coinciden */
+
+.tarjeta-libro[hidden],
+#cuerpo-tabla tr[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   TABLA RESPONSIVE SIN BARRA HORIZONTAL
+======================================== */
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: visible;
+}
+
+table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+}
+
+th,
+td {
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: auto;
+}
+
+/* Adaptación de la tabla a móviles */
+@media (max-width: 600px) {
+
+    th,
+    td {
+        padding: 12px 6px;
+        font-size: 12px;
+        vertical-align: middle;
+    }
+
+    th {
+        font-weight: bold;
+        color: var(--crema);
+    }
+
+    tbody tr {
+        border-bottom: 1px solid rgba(197, 165, 114, 0.15);
+    }
+
+    tbody tr:last-child {
+        border-bottom: none;
+    }
+}
+
+/* Mensajes del formulario */
+
+#mensaje-formulario:empty {
+    display: none;
+}
+
+.mensaje-exito,
+.mensaje-error {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.mensaje-exito {
+    background-color: rgba(53, 92, 100, 0.18);
+    border: 1px solid var(--dorado);
+    color: var(--crema);
+}
+
+.mensaje-error {
+    background-color: rgba(124, 51, 72, 0.18);
+    border: 1px solid var(--borde-acento);
+    color: var(--crema);
+}
+

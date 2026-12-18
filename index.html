@@ -16,15 +16,42 @@
 <body>
 
     <!-- Cabecera y navegación -->
-    <header>
-        <h1>Inchiostro</h1>
+<header>
+    <h1>Inchiostro</h1>
 
-        <nav aria-label="Navegación principal">
-            <a href="#inicio">Inicio</a>
-            <a href="#coleccion">Libros</a>
-            <a href="#anadir">Añadir libro</a>
-        </nav>
-    </header>
+    <button
+        type="button"
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-label="Abrir menú"
+        aria-controls="nav-principal"
+        aria-expanded="false">
+        ☰
+    </button>
+
+<nav id="nav-principal" aria-label="Navegación principal">
+    <a href="#inicio">Inicio</a>
+    <a href="#coleccion">Libros</a>
+    <a href="#anadir">Añadir libro</a>
+
+    <!-- Control para cambiar el tema -->
+    <button
+        type="button"
+        id="tema-toggle"
+        class="tema-toggle">
+        ☀ Activar modo claro
+    </button>
+
+    <!-- Selector de idioma -->
+<button
+    type="button"
+    id="idioma-toggle"
+    class="idioma-toggle"
+    aria-label="Switch to English">
+    EN
+</button>
+</nav>
+</header>
 
     <main>
 
