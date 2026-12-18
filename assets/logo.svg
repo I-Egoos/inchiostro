@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+
+    <!-- Cubierta -->
+    <path d="M25 35 H77 Q84 35 84 42 V101 H31
+             Q21 101 21 91 V43 Q21 35 25 35Z"
+          fill="#793348" stroke="#C5A572" stroke-width="2"/>
+
+    <!-- Páginas -->
+    <path d="M31 91 H84 V104 H31
+             Q21 104 21 97.5 Q21 91 31 91Z"
+          fill="#F2EBDD" stroke="#C5A572" stroke-width="1.8"/>
+
+    <!-- Lomo -->
+    <path d="M31 36 V91"
+          stroke="#C5A572" stroke-width="2"/>
+
+    <!-- Marco decorativo -->
+    <rect x="38" y="43" width="38" height="41" rx="2"
+          fill="none" stroke="#C5A572" stroke-width="1.5"/>
+
+    <!-- Esquinas -->
+    <path d="M43 52 V48 H48 M66 48 H71 V53
+             M43 75 V79 H48 M66 79 H71 V74"
+          fill="none" stroke="#C5A572" stroke-width="1.5"/>
+
+    <!-- Ornamento central -->
+    <path d="M57 53 Q59 61 66 64 Q59 67 57 75
+             Q55 67 48 64 Q55 61 57 53Z"
+          fill="#C5A572"/>
+
+    <!-- Pluma -->
+    <path d="M72 58 Q65 40 77 25 Q89 10 110 7
+             Q107 26 96 40 L88 39 L92 45
+             Q84 53 72 58Z"
+          fill="#C5A572" stroke="#17151B" stroke-width="1.4"/>
+
+    <!-- Detalles de la pluma -->
+    <path d="M65 70 Q83 39 102 16
+             M79 47 L78 34 M87 35 L95 32"
+          fill="none" stroke="#793348" stroke-width="1.6"
+          stroke-linecap="round"/>
+
+</svg>

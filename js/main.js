@@ -107,8 +107,6 @@ const traducciones = {
 function actualizarBotonMenu() {
   const abierto = botonMenu.getAttribute("aria-expanded") === "true";
 
-  botonMenu.textContent = abierto ? "✕" : "☰";
-
   botonMenu.setAttribute(
     "aria-label",
     abierto ? traducciones[idioma].cerrarMenu : traducciones[idioma].abrirMenu,
@@ -142,10 +140,11 @@ function actualizarBotonTema() {
   const esClaro = document.body.classList.contains("tema-claro");
   const textos = traducciones[idioma];
 
-  const simbolo = esClaro ? "☾" : "☀";
   const etiqueta = esClaro ? textos.modoOscuro : textos.modoClaro;
 
-  botonTema.textContent = simbolo + "\u00A0\u00A0" + etiqueta;
+  // Cambiamos solo la etiqueta; los iconos SVG permanecen intactos.
+  botonTema.querySelector(".texto-tema").textContent = etiqueta;
+  botonTema.setAttribute("aria-label", etiqueta);
 }
 
 botonTema.addEventListener("click", () => {
@@ -204,10 +203,10 @@ function aplicarIdioma() {
 
   // Formulario
   document.querySelector('label[for="titulo-libro"]').textContent = t.titulo;
-  document.querySelector("#titulo-libro").placeholder = t.titulo;
+  document.querySelector("#titulo-libro").placeholder = idioma === "es" ? "p. ej., Drácula" : "e.g., Dracula";
 
   document.querySelector('label[for="autor-libro"]').textContent = t.autor;
-  document.querySelector("#autor-libro").placeholder = t.autor;
+  document.querySelector("#autor-libro").placeholder = idioma === "es" ? "p. ej., Bram Stoker" : "e.g., Bram Stoker";
 
   document.querySelector('label[for="genero-libro"]').textContent = t.genero;
   document.querySelector("#formulario-libro button").textContent =
@@ -239,7 +238,7 @@ function aplicarIdioma() {
   cabeceras[2].textContent = t.genero;
 
   // Géneros de las cuatro filas iniciales
-  const ordenGeneros = ["terror", "ciencia-ficcion", "romance", "fabula"];
+  const ordenGeneros = ["terror", "romance", "ciencia-ficcion", "fabula"];
 
   document.querySelectorAll("#cuerpo-tabla tr").forEach((fila, indice) => {
     if (ordenGeneros[indice]) {
@@ -326,6 +325,7 @@ function filtrarLibros() {
     }
   });
 
+  document.querySelector("#contador-libros").textContent = `${tarjetas.length} ${idioma === "es" ? (tarjetas.length === 1 ? "libro" : "libros") : (tarjetas.length === 1 ? "book" : "books")}`;
   estadoBusqueda.textContent =
     idioma === "es"
       ? `Resultados: ${encontrados} de ${tarjetas.length} libros.`
@@ -344,7 +344,6 @@ botonIdioma.addEventListener("click", filtrarLibros);
 // Mostrar el estado inicial
 filtrarLibros();
 
-("use strict");
 
 // ========================================
 // AÑADIR LIBROS A LA COLECCIÓN
@@ -364,7 +363,7 @@ const clasesPortada = {
 };
 
 // Identificar los géneros de las filas iniciales
-const generosIniciales = ["terror", "ciencia-ficcion", "romance", "fabula"];
+const generosIniciales = ["terror", "romance", "ciencia-ficcion", "fabula"];
 
 cuerpoTabla.querySelectorAll("tr").forEach((fila, indice) => {
   fila.dataset.genero = generosIniciales[indice];
@@ -638,3 +637,68 @@ formularioApi.addEventListener("submit", async (evento) => {
     botonApi.disabled = false;
   }
 });
+
+// ========================================
+// NAVEGACIÓN: INDICAR LA SECCIÓN ACTIVA
+// ========================================
+
+// El enlace activo se marca sin añadir ni modificar texto visible.
+const enlacesSecciones = [...navegacion.querySelectorAll('a[href^="#"]')];
+let seccionElegida = window.location.hash || "#inicio";
+
+function marcarSeccionActiva(destino) {
+  enlacesSecciones.forEach((enlace) => {
+    if (enlace.getAttribute("href") === destino) {
+      enlace.setAttribute("aria-current", "location");
+    } else {
+      enlace.removeAttribute("aria-current");
+    }
+  });
+}
+
+function actualizarSeccionAlDesplazarse() {
+  // En escritorio, colección y formulario están en la misma fila.
+  // Si el usuario pulsó "Añadir libro", mantenemos esa elección
+  // mientras dicho formulario esté en el área visible.
+  const limite = window.innerHeight * .3;
+  const coleccion = document.querySelector("#coleccion").getBoundingClientRect();
+  const anadir = document.querySelector("#anadir").getBoundingClientRect();
+  let destino = "#inicio";
+
+  if (coleccion.top <= limite && coleccion.bottom > 0) {
+    destino = (seccionElegida === "#anadir" && anadir.top <= limite && anadir.bottom > 0)
+      ? "#anadir"
+      : "#coleccion";
+  } else if (anadir.top <= limite && anadir.bottom > 0) {
+    destino = "#anadir";
+  }
+
+  if (window.scrollY === 0) destino = "#inicio";
+  marcarSeccionActiva(destino);
+}
+
+let revisionPendiente = false;
+window.addEventListener("scroll", () => {
+  if (revisionPendiente) return;
+  revisionPendiente = true;
+  window.requestAnimationFrame(() => {
+    actualizarSeccionAlDesplazarse();
+    revisionPendiente = false;
+  });
+}, { passive: true });
+
+window.addEventListener("resize", actualizarSeccionAlDesplazarse);
+window.addEventListener("hashchange", () => {
+  seccionElegida = window.location.hash || "#inicio";
+  marcarSeccionActiva(seccionElegida);
+});
+
+enlacesSecciones.forEach((enlace) => {
+  enlace.addEventListener("click", () => {
+    seccionElegida = enlace.getAttribute("href");
+    marcarSeccionActiva(seccionElegida);
+  });
+});
+
+// Inicio mantiene el mismo color activo que antes de la revisión.
+marcarSeccionActiva(seccionElegida);

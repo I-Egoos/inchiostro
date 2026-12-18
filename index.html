@@ -9,15 +9,22 @@
 
     <title>Inchiostro - Biblioteca digital</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/main.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 </head>
 
 <body>
 
     <!-- Cabecera y navegación -->
 <header>
-    <h1>Inchiostro</h1>
+    <h1 class="marca">
+    <img src="assets/logo.svg" alt="" class="logo">
+    <span>Inchiostro</span>
+</h1>
 
     <button
         type="button"
@@ -26,7 +33,13 @@
         aria-label="Abrir menú"
         aria-controls="nav-principal"
         aria-expanded="false">
-        ☰
+        <!-- Iconos SVG para abrir/cerrar el menú -->
+        <svg class="icono-control icono-menu-abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 7h16 M4 12h16 M4 17h16" />
+        </svg>
+        <svg class="icono-control icono-menu-cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 5l14 14 M19 5L5 19" />
+        </svg>
     </button>
 
 <nav id="nav-principal" aria-label="Navegación principal">
@@ -39,7 +52,15 @@
         type="button"
         id="tema-toggle"
         class="tema-toggle">
-        ☀ Activar modo claro
+        <!-- Sol en modo oscuro y luna en modo claro -->
+        <svg class="icono-control icono-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2 M12 20v2 M4.93 4.93l1.42 1.42 M17.65 17.65l1.42 1.42 M2 12h2 M20 12h2 M4.93 19.07l1.42-1.42 M17.65 6.35l1.42-1.42" />
+        </svg>
+        <svg class="icono-control icono-luna" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5 8.6 8.6 0 1 0 20.5 14.6Z" />
+        </svg>
+        <span class="texto-tema">Activar modo claro</span>
     </button>
 
     <!-- Selector de idioma -->
@@ -62,6 +83,12 @@
             <a href="#coleccion">Explorar libros</a>
         </section>
 
+        <!-- Distribución principal -->
+        <div class="zona-principal">
+
+            <!-- Colección de libros -->
+            <section id="coleccion">
+                <div class="coleccion-cabecera"><h2>Colección de libros</h2><span id="contador-libros"></span></div>
         <!-- Zona de búsqueda -->
         <div class="busqueda">
 
@@ -95,12 +122,7 @@
 
         </div>
 
-        <!-- Distribución principal -->
-        <div class="zona-principal">
 
-            <!-- Colección de libros -->
-            <section id="coleccion">
-                <h2>Colección de libros</h2>
 
                 <div id="lista-libros" class="lista-libros">
 
@@ -117,18 +139,7 @@
                         </div>
                     </article>
 
-                    <!-- 1984 -->
-                    <article class="tarjeta-libro" data-genero="ciencia-ficcion">
-                        <div class="portada portada-ciencia" aria-hidden="true">
-                            1984
-                        </div>
-
-                        <div class="datos-libro">
-                            <h3>1984</h3>
-                            <p>George Orwell</p>
-                            <p>Ciencia ficción</p>
-                        </div>
-                    </article>
+                    
 
                     <!-- Orgullo y prejuicio -->
                     <article class="tarjeta-libro" data-genero="romance">
@@ -140,6 +151,19 @@
                             <h3>Orgullo y prejuicio</h3>
                             <p>Jane Austen</p>
                             <p>Romance</p>
+                        </div>
+                    </article>
+
+<!-- 1984 -->
+                    <article class="tarjeta-libro" data-genero="ciencia-ficcion">
+                        <div class="portada portada-ciencia" aria-hidden="true">
+                            1984
+                        </div>
+
+                        <div class="datos-libro">
+                            <h3>1984</h3>
+                            <p>George Orwell</p>
+                            <p>Ciencia ficción</p>
                         </div>
                     </article>
 
@@ -269,16 +293,18 @@
                             <td>Terror</td>
                         </tr>
 
-                        <tr>
-                            <td>1984</td>
-                            <td>George Orwell</td>
-                            <td>Ciencia ficción</td>
-                        </tr>
+                        
 
                         <tr>
                             <td>Orgullo y prejuicio</td>
                             <td>Jane Austen</td>
                             <td>Romance</td>
+                        </tr>
+
+<tr>
+                            <td>1984</td>
+                            <td>George Orwell</td>
+                            <td>Ciencia ficción</td>
                         </tr>
 
                         <tr>
