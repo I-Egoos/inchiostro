@@ -1,0 +1,448 @@
+
+/* Estilos generales de Inchiostro */
+
+:root {
+    --fondo: #17151B;
+    --superficie: #35232F;
+    --burdeos: #7C3348;
+    --dorado: #C5A572;
+    --crema: #F2EBDD;
+        --borde-acento: #FFA628;
+    --vidrio: rgba(53, 35, 47, 0.2);
+
+    --portada-terror: #651929;
+    --portada-ciencia: #4E4061;
+    --portada-romance: #A97464;
+    --portada-fabula: #355C64;
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilo principal */
+body {
+    background-color: var(--fondo);
+    color: var(--crema);
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Títulos */
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+
+/* Cabecera */
+header {
+    background-color: var(--superficie);
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+/* Navegación */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--crema);
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--dorado);
+}
+
+/* Contenido principal */
+main {
+    padding: 20px;
+}
+
+/* Presentación */
+#inicio {
+    margin-bottom: 40px;
+}
+
+#inicio h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+#inicio p {
+    margin-bottom: 20px;
+}
+
+/* Botón de bienvenida */
+#inicio a {
+    display: inline-block;
+    background-color: var(--burdeos);
+    color: var(--crema);
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+#inicio a:hover {
+    background-color: #944158;
+}
+
+
+/* Buscador y filtro */
+
+.filtros {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 24px 0 16px;
+}
+
+/* Ocultamos visualmente las etiquetas,
+   pero siguen disponibles para accesibilidad */
+
+.filtros label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.filtros input,
+.filtros select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    background-color: var(--superficie);
+    color: var(--crema);
+    border: 1px solid var(--borde-acento);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.filtros input::placeholder {
+    color: var(--crema);
+    opacity: 0.8;
+}
+
+#estado-busqueda {
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+#coleccion h2 {
+    margin-bottom: 16px;
+}
+
+/* Colección de libros */
+
+.lista-libros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tarjeta-libro {
+    min-width: 0;
+    background-color: var(--superficie);
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Portadas */
+
+.portada {
+    min-height: 96px;
+    padding: 8px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.portada-terror {
+    background-color: var(--portada-terror);
+}
+
+.portada-ciencia {
+    background-color: var(--portada-ciencia);
+}
+
+.portada-romance {
+    background-color: var(--portada-romance);
+}
+
+.portada-fabula {
+    background-color: var(--portada-fabula);
+}
+
+/* Información de los libros */
+
+.datos-libro h3 {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.datos-libro p {
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 4px;
+}
+
+.datos-libro p:first-of-type {
+    color: var(--dorado);
+}
+
+
+/* Formulario para añadir libros */
+
+#anadir {
+    margin-top: 36px;
+}
+
+#anadir h2 {
+    margin-bottom: 16px;
+}
+
+#formulario-libro {
+    display: grid;
+    gap: 12px;
+}
+
+/* Etiquetas accesibles ocultas visualmente */
+#formulario-libro label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Campos del formulario */
+#formulario-libro input,
+#formulario-libro select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    background-color: var(--superficie);
+    color: var(--crema);
+    border: 1px solid var(--borde-acento);
+    border-radius: 8px;
+    font: inherit;
+}
+
+#formulario-libro input::placeholder {
+    color: var(--crema);
+    opacity: 0.8;
+}
+
+/* Botón de añadir */
+#formulario-libro button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    background-color: var(--burdeos);
+    color: var(--crema);
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+#formulario-libro button:hover {
+    background-color: #944158;
+}
+
+/* Resaltar controles al usar el teclado */
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--dorado);
+    outline-offset: 3px;
+}
+
+#mensaje-formulario {
+    margin-top: 12px;
+}
+
+/* Información de libros */
+
+#informacion {
+    margin-top: 36px;
+}
+
+#informacion h2 {
+    margin-bottom: 16px;
+}
+
+/* Contenedor con efecto de vidrio */
+.tabla-contenedor {
+    background-color: var(--vidrio);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(242, 235, 221, 0.2);
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    font-weight: bold;
+    color: var(--crema);
+}
+
+td {
+    overflow-wrap: anywhere;
+}
+
+/* Pie de página */
+footer {
+    padding: 24px 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* Flechas personalizadas de los desplegables */
+
+#filtro-genero,
+#genero-libro {
+    appearance: none;
+    padding-right: 40px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23C5A572' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px 16px;
+}
+
+
+/* Distribución principal - Mobile First */
+
+.zona-principal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+}
+
+.zona-principal #anadir {
+    margin-top: 0;
+}
+
+/* Adaptación a escritorio */
+
+@media (min-width: 900px) {
+
+    /* Cabecera horizontal */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        padding: 20px 5%;
+    }
+
+    header h1 {
+        margin-bottom: 0;
+    }
+
+    nav {
+        align-items: center;
+        gap: 32px;
+    }
+
+    /* Contenido centrado */
+    main {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 32px 24px;
+    }
+
+    /* Presentación */
+    #inicio {
+        text-align: center;
+        padding: 32px 0;
+    }
+
+    /* Buscador y filtro horizontales */
+    .filtros {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    /* Colección y formulario */
+    .zona-principal {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        align-items: start;
+        gap: 28px;
+    }
+
+    #coleccion,
+    #anadir {
+        min-width: 0;
+        background-color: var(--superficie);
+        border-radius: 8px;
+        padding: 24px;
+    }
+
+    /* Tarjetas de libros horizontales */
+    .tarjeta-libro {
+        flex-direction: row;
+        align-items: center;
+        background-color: var(--fondo);
+        border: 1px solid var(--borde-acento);
+    }
+
+    .portada {
+        flex: 0 0 64px;
+        min-height: 88px;
+        overflow-wrap: anywhere;
+    }
+
+    .datos-libro {
+        min-width: 0;
+    }
+
+    /* Separaciones de la tabla */
+    #informacion {
+        margin-top: 36px;
+    }
+}

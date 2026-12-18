@@ -35,8 +35,8 @@
             <a href="#coleccion">Explorar libros</a>
         </section>
 
-        <!-- Colección y filtros -->
-        <section id="coleccion">
+        <!-- Zona de búsqueda -->
+        <div class="busqueda">
 
             <div class="filtros">
 
@@ -66,116 +66,127 @@
                 Mostrando la colección de libros.
             </p>
 
-            <h2>Colección de libros</h2>
+        </div>
 
-            <div id="lista-libros" class="lista-libros">
+        <!-- Distribución principal -->
+        <div class="zona-principal">
 
-                <!-- Drácula -->
-                <article class="tarjeta-libro" data-genero="terror">
-                    <div class="portada portada-terror" aria-hidden="true">
-                        DRÁCULA
-                    </div>
+            <!-- Colección de libros -->
+            <section id="coleccion">
+                <h2>Colección de libros</h2>
 
-                    <div class="datos-libro">
-                        <h3>Drácula</h3>
-                        <p>Bram Stoker</p>
-                        <p>Terror</p>
-                    </div>
-                </article>
+                <div id="lista-libros" class="lista-libros">
 
-                <!-- 1984 -->
-                <article class="tarjeta-libro" data-genero="ciencia-ficcion">
-                    <div class="portada portada-ciencia" aria-hidden="true">
-                        1984
-                    </div>
+                    <!-- Drácula -->
+                    <article class="tarjeta-libro" data-genero="terror">
+                        <div class="portada portada-terror" aria-hidden="true">
+                            DRÁCULA
+                        </div>
 
-                    <div class="datos-libro">
-                        <h3>1984</h3>
-                        <p>George Orwell</p>
-                        <p>Ciencia ficción</p>
-                    </div>
-                </article>
+                        <div class="datos-libro">
+                            <h3>Drácula</h3>
+                            <p>Bram Stoker</p>
+                            <p>Terror</p>
+                        </div>
+                    </article>
 
-                <!-- Orgullo y prejuicio -->
-                <article class="tarjeta-libro" data-genero="romance">
-                    <div class="portada portada-romance" aria-hidden="true">
-                        ORGULLO Y PREJUICIO
-                    </div>
+                    <!-- 1984 -->
+                    <article class="tarjeta-libro" data-genero="ciencia-ficcion">
+                        <div class="portada portada-ciencia" aria-hidden="true">
+                            1984
+                        </div>
 
-                    <div class="datos-libro">
-                        <h3>Orgullo y prejuicio</h3>
-                        <p>Jane Austen</p>
-                        <p>Romance</p>
-                    </div>
-                </article>
+                        <div class="datos-libro">
+                            <h3>1984</h3>
+                            <p>George Orwell</p>
+                            <p>Ciencia ficción</p>
+                        </div>
+                    </article>
 
-                <!-- El principito -->
-                <article class="tarjeta-libro" data-genero="fabula">
-                    <div class="portada portada-fabula" aria-hidden="true">
-                        EL PRINCIPITO
-                    </div>
+                    <!-- Orgullo y prejuicio -->
+                    <article class="tarjeta-libro" data-genero="romance">
+                        <div class="portada portada-romance" aria-hidden="true">
+                            ORGULLO Y PREJUICIO
+                        </div>
 
-                    <div class="datos-libro">
-                        <h3>El principito</h3>
-                        <p>Antoine de Saint-Exupéry</p>
-                        <p>Fábula</p>
-                    </div>
-                </article>
+                        <div class="datos-libro">
+                            <h3>Orgullo y prejuicio</h3>
+                            <p>Jane Austen</p>
+                            <p>Romance</p>
+                        </div>
+                    </article>
 
-            </div>
+                    <!-- El principito -->
+                    <article class="tarjeta-libro" data-genero="fabula">
+                        <div class="portada portada-fabula" aria-hidden="true">
+                            EL PRINCIPITO
+                        </div>
 
-        </section>
+                        <div class="datos-libro">
+                            <h3>El principito</h3>
+                            <p>Antoine de Saint-Exupéry</p>
+                            <p>Fábula</p>
+                        </div>
+                    </article>
 
-        <!-- Formulario para añadir libros -->
-        <section id="anadir">
-            <h2>Añadir libro</h2>
-
-            <form id="formulario-libro">
-
-                <div class="campo">
-                    <label for="titulo-libro">Título del libro</label>
-                    <input
-                        type="text"
-                        id="titulo-libro"
-                        name="titulo"
-                        placeholder="Título del libro"
-                        minlength="2"
-                        maxlength="100"
-                        required
-                    >
                 </div>
+            </section>
 
-                <div class="campo">
-                    <label for="autor-libro">Autor</label>
-                    <input
-                        type="text"
-                        id="autor-libro"
-                        name="autor"
-                        placeholder="Autor"
-                        minlength="2"
-                        maxlength="100"
-                        required
-                    >
-                </div>
+            <!-- Formulario para añadir libros -->
+            <section id="anadir">
+                <h2>Añadir libro</h2>
 
-                <div class="campo">
-                    <label for="genero-libro">Género</label>
-                    <select id="genero-libro" name="genero" required>
-                        <option value="">Selecciona un género</option>
-                        <option value="terror">Terror</option>
-                        <option value="romance">Romance</option>
-                        <option value="ciencia-ficcion">Ciencia ficción</option>
-                        <option value="fabula">Fábula</option>
-                    </select>
-                </div>
+                <form id="formulario-libro">
 
-                <button type="submit">Añadir a la colección</button>
+                    <div class="campo">
+                        <label for="titulo-libro">Título del libro</label>
+                        <input
+                            type="text"
+                            id="titulo-libro"
+                            name="titulo"
+                            placeholder="Título del libro"
+                            minlength="2"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
 
-            </form>
+                    <div class="campo">
+                        <label for="autor-libro">Autor</label>
+                        <input
+                            type="text"
+                            id="autor-libro"
+                            name="autor"
+                            placeholder="Autor"
+                            minlength="2"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
 
-            <p id="mensaje-formulario" role="status" aria-live="polite"></p>
+                    <div class="campo">
+                        <label for="genero-libro">Género</label>
+                        <select id="genero-libro" name="genero" required>
+                            <option value="">Selecciona un género</option>
+                            <option value="terror">Terror</option>
+                            <option value="romance">Romance</option>
+                            <option value="ciencia-ficcion">Ciencia ficción</option>
+                            <option value="fabula">Fábula</option>
+                        </select>
+                    </div>
 
-        </section>
+                    <button type="submit">
+                        Añadir a la colección
+                    </button>
+
+                </form>
+
+                <p id="mensaje-formulario" role="status" aria-live="polite"></p>
+
+            </section>
+
+        </div>
+        <!-- Fin de la distribución principal -->
 
         <!-- Tabla de información -->
         <section id="informacion">
